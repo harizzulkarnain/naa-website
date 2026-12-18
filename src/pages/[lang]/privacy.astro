@@ -1,0 +1,67 @@
+---
+// DRAFT privacy notice: to be reviewed by the firm before launch.
+// PDPA 2010 expects the notice in both Bahasa Melayu and English (verify current requirements).
+import Base from '../../layouts/Base.astro';
+import { firm, type Lang } from '../../data/site';
+import { useT, path, langs } from '../../i18n/ui';
+
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+
+const en = [
+  ['Who we are', `${firm.name} (${firm.regNo}) ("we", "us") respects your privacy. This notice explains how we handle personal data collected through this website, in line with the Personal Data Protection Act 2010 (PDPA).`],
+  ['What we collect', 'When you contact us through this website, we collect the details you provide: your name, phone number, email address, the service you are interested in, your preferred office and your message.'],
+  ['Why we use it', 'We use your personal data to respond to your enquiry, arrange consultations, provide the services you request, and meet our legal and professional obligations.'],
+  ['Who we share it with', 'We do not sell your personal data. We may share it with service providers who help us run this website and our communications (for example, hosting and email providers), with our professional staff, and with authorities where required by law.'],
+  ['How long we keep it', 'We keep enquiry data only as long as needed for the purposes above or as required by law and professional standards.'],
+  ['Your choices and rights', 'Providing your details is voluntary, but without them we may not be able to respond to your enquiry. You may request access to or correction of your personal data, or withdraw your consent, by contacting us at the office details on our Contact page.'],
+  ['Security', 'We take reasonable steps to protect personal data against loss, misuse and unauthorised access.'],
+  ['Changes', 'We may update this notice from time to time. The latest version will always be on this page.'],
+];
+const ms = [
+  ['Siapa kami', `${firm.name} (${firm.regNo}) ("kami") menghormati privasi anda. Notis ini menerangkan cara kami mengendalikan data peribadi yang dikumpul melalui laman web ini, selaras dengan Akta Perlindungan Data Peribadi 2010 (APDP).`],
+  ['Apa yang kami kumpul', 'Apabila anda menghubungi kami melalui laman web ini, kami mengumpul butiran yang anda berikan: nama, nombor telefon, alamat e-mel, perkhidmatan yang diminati, pejabat pilihan dan mesej anda.'],
+  ['Mengapa kami menggunakannya', 'Kami menggunakan data peribadi anda untuk membalas pertanyaan anda, mengatur konsultasi, menyediakan perkhidmatan yang anda minta, dan memenuhi kewajipan undang-undang serta profesional kami.'],
+  ['Dengan siapa kami berkongsi', 'Kami tidak menjual data peribadi anda. Kami mungkin berkongsi data tersebut dengan pembekal perkhidmatan yang membantu mengendalikan laman web dan komunikasi kami (contohnya pembekal hosting dan e-mel), kakitangan profesional kami, dan pihak berkuasa jika dikehendaki oleh undang-undang.'],
+  ['Tempoh simpanan', 'Kami menyimpan data pertanyaan hanya selama yang diperlukan bagi tujuan di atas atau seperti yang dikehendaki oleh undang-undang dan piawaian profesional.'],
+  ['Pilihan dan hak anda', 'Pemberian butiran anda adalah secara sukarela, tetapi tanpanya kami mungkin tidak dapat membalas pertanyaan anda. Anda boleh meminta akses kepada atau pembetulan data peribadi anda, atau menarik balik persetujuan anda, dengan menghubungi kami melalui butiran pejabat di halaman Hubungi.'],
+  ['Keselamatan', 'Kami mengambil langkah munasabah untuk melindungi data peribadi daripada kehilangan, penyalahgunaan dan akses tanpa kebenaran.'],
+  ['Perubahan', 'Kami mungkin mengemas kini notis ini dari semasa ke semasa. Versi terkini akan sentiasa dipaparkan di halaman ini.'],
+];
+const primary = lang === 'ms' ? ms : en;
+const secondary = lang === 'ms' ? en : ms;
+---
+<Base lang={lang} page="privacy" title={t('privacy.title')} description={t('privacy.desc')} noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kick">PDPA 2010</p>
+      <h1 class="h-display">{t('privacy.title')}</h1>
+      <p class="draft">DRAFT · {lang === 'ms' ? 'Untuk semakan firma sebelum pelancaran' : 'For review by the firm before launch'}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap cols">
+      <article lang={lang === 'ms' ? 'ms-MY' : 'en-MY'}>
+        {primary.map(([h, p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+      </article>
+      <article class="alt" lang={lang === 'ms' ? 'en-MY' : 'ms-MY'}>
+        <p class="tag">{lang === 'ms' ? 'English version' : 'Versi Bahasa Melayu'}</p>
+        {secondary.map(([h, p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+      </article>
+    </div>
+    <div class="wrap"><a class="btn btn-ink back" href={path(lang, 'contact')}>{t('nav.contact')}</a></div>
+  </section>
+</Base>
+
+<style>
+  .draft { display: inline-block; background: var(--red); color: #fff; padding: 8px 14px; font-family: var(--cond); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); }
+  h2 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 24px; color: var(--navy); margin: 32px 0 8px; }
+  article > h2:first-child, .tag + h2 { margin-top: 0; }
+  p { color: var(--muted); }
+  .alt { border-left: 1px solid var(--line); padding-left: clamp(24px, 4vw, 56px); }
+  .tag { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; color: var(--red-text); margin-bottom: 24px; }
+  .back { margin-top: 56px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } .alt { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 40px; } }
+</style>

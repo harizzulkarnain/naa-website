@@ -1,6 +1,6 @@
-# Nik Akman & Associates — Website Plan (v0.4)
+# Nik Akman & Associates — Website Plan (v0.5)
 
-_Last updated: 2026-12-18 · Status: Phase 1: design concepts_
+_Last updated: 2026-12-18 · Status: Phase 2: site built on dev branch, awaiting content confirmation and hosting_
 
 ## 1. Brief
 
@@ -27,8 +27,10 @@ Nothing reaches the live site until the Pull Request into `main` is approved.
 ## 3. Technology
 
 - **Astro** (static site): fast, no database, no plugins to patch, low lifecycle cost
-- **Tailwind CSS** for styling, **GSAP** for motion
-- Astro i18n routing: `/en/...` and `/ms/...` with language toggle
+- Plain CSS design system + small vanilla scripts (Tailwind/GSAP dropped: fewer dependencies, lower upkeep)
+- Routes `/en/...` and `/ms/...`; root `/` redirects by browser language; language switch keeps the same page
+- Self-hosted fonts (Barlow, Barlow Condensed): no third-party font requests
+- Node.js ≥ 22.23.4 required to build (Astro 7)
 - **Hosting:** Cloudflare (recommended) or Netlify. Free tier allows commercial use, has a preview link per branch, free SSL, and works with private repos. _Verify current free-tier terms at sign-up._
 - **Contact form:** serverless function or form service, decided with hosting
 
@@ -46,7 +48,7 @@ Accounting = trust, precision, being current.
 **Non-negotiables:** mobile-first; Core Web Vitals "good" (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1);
 honours reduced-motion settings; accessible contrast.
 
-**Next design step:** 2–3 style concepts (hero + one section each) to choose from before the full build.
+**Chosen direction (2026-12-18): Concept C · Monogram.** Condensed uppercase type, NA monogram, logo-angle diagonals, red service band.
 
 ## 5. Sitemap (services to confirm from company profile)
 
@@ -99,7 +101,8 @@ honours reduced-motion settings; accessible contrast.
 - [ ] Reference websites liked/disliked
 - [ ] Enquiry email + WhatsApp number
 - [ ] Buy domain (recommend `naassociates.com.my`)
-- [ ] Create Cloudflare/Netlify account and connect GitHub
+- [x] Site built: 5 pages × 2 languages + 404 (dev branch)
+- [ ] Create Cloudflare/Netlify account and connect GitHub (build `npm run build`, output `dist`)
 - [ ] BM proofreader identified
 - [ ] Principal/team/office photos
 
@@ -136,3 +139,24 @@ Typefaces on existing artwork: Helvetica Neue Condensed (wordmark), Myriad Pro. 
 Services for the site: Cooperative Audit · Tax Advisory, Compliance & Consultancy · Accounting · Company Secretarial · Company & Business Formation · Corporate Business Advisory.
 
 Typos spotted on existing print (not carried to website): "Practicioner" (FTSC cards), "www.namscom.my" (one NAMS card), "The Principle" → Principal (profile).
+
+## 12. Pre-launch content checklist
+
+Drafted from the 2023 company profile, so the firm must confirm each item before `main` goes live.
+
+| # | Item | Where |
+|---|---|---|
+| 1 | Service descriptions and "Typically includes" bullets for all six services | `src/data/site.ts` → `services` |
+| 2 | Principal's credentials list (CA Australia, MAICSA, CTP, licensed tax agent, cooperative auditor) | `src/data/site.ts` → `principal` |
+| 3 | "Close to three decades" experience line for the principal | `src/i18n/ui.ts` → `about.principalP` |
+| 4 | "Overseen by a Chartered Accountant and licensed tax agent" claim | `src/i18n/ui.ts` → `why.2p` |
+| 5 | Membership names, esp. ACA = "Certified Accountant Malaysia" | `src/data/site.ts` → `memberships` |
+| 6 | Kota Bharu Branch 1 (Lot 4, 2nd Floor, No. 268): include or not? Currently omitted | `src/data/site.ts` → `offices` |
+| 7 | Contact details: WhatsApp, phone, email, office phones | `src/data/site.ts` → `contact`, `offices[].phone` |
+| 8 | Contact form service (decide with hosting) | `contact.formEndpoint` |
+| 9 | Privacy notice wording (DRAFT): review against PDPA 2010 (as amended) | `src/pages/[lang]/privacy.astro` |
+| 10 | BM proofread by a fluent reader | `src/i18n/ui.ts`, `src/data/site.ts` |
+| 11 | Principal portrait + office photos (placeholder in About) | `_inbox/photos/` |
+| 12 | Firm registration no. N028: issuing body, then show in footer | `firm.firmRegNo` |
+| 13 | Domain: if not `naassociates.com.my`, update `astro.config.mjs` and `public/robots.txt` | |
+| 14 | Membership logo use permission (logos not yet on site; text only) | |

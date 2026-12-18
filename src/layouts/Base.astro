@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import LogoSprite from '../components/LogoSprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import type { Lang } from '../data/site';
+import { firm, offices, contact } from '../data/site';
+import { useT, path, langs, htmlLang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  page: string;          // '' | 'services' | 'about' | 'contact' | 'privacy'
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { lang, page, title, description, noindex = false } = Astro.props;
+const t = useT(lang);
+const site = Astro.site ?? new URL(firm.siteUrl);
+const canonical = new URL(path(lang, page), site).href;
+const fullTitle = page === '' ? `${firm.name} | ${title}` : `${title} | ${firm.name}`;
+const ogImage = new URL('/og-image.png', site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: firm.name,
+  url: new URL(path(lang), site).href,
+  logo: new URL('/brand/na-logo.svg', site).href,
+  image: ogImage,
+  foundingDate: String(firm.founded),
+  areaServed: ['Kelantan', 'Selangor', 'Malaysia'],
+  ...(contact.phone ? { telephone: contact.phone } : {}),
+  ...(contact.email ? { email: contact.email } : {}),
+  location: offices.map((o) => ({
+    '@type': 'Place',
+    name: `${firm.name}, ${o.name.en}`,
+    address: { '@type': 'PostalAddress', streetAddress: o.lines.slice(0, -1).join(', '), addressLocality: o.id === 'kota-bharu' ? 'Kota Bharu' : 'Shah Alam', addressRegion: o.state.en, addressCountry: 'MY' },
+  })),
+};
+---
+<!doctype html>
+<html lang={htmlLang[lang]} class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {langs.map((l) => <link rel="alternate" hreflang={htmlLang[l]} href={new URL(path(l, page), site).href} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(path('en', page), site).href} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#2A367E" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={firm.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">{t('skip')}</a>
+  <LogoSprite />
+  <Header lang={lang} page={page} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer lang={lang} />
+  <WhatsApp lang={lang} />
+
+  <script>
+    const els = document.querySelectorAll<HTMLElement>('.rv');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>

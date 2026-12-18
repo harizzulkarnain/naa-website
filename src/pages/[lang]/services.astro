@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, type Lang } from '../../data/site';
+import { useT, langs } from '../../i18n/ui';
+
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+<Base lang={lang} page="services" title={t('svc.title')} description={t('svc.desc')}>
+  <section class="page-hero">
+    <svg class="mark-bg" aria-hidden="true"><use href="#na-mark" /></svg>
+    <div class="wrap">
+      <p class="kick">{t('svc.kick')}</p>
+      <h1 class="h-display">{t('svc.h1')}</h1>
+      <p class="lead">{t('svc.lead')}</p>
+      <nav class="jump" aria-label={t('svc.title')}>
+        {services.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title[lang]}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="svcs">
+    {services.map((s, i) => (
+      <section class="svc" id={s.id}>
+        <div class="wrap grid">
+          <div class="num rv" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <div class="body rv">
+            <h2 class="h-display">{s.title[lang]}</h2>
+            <p class="lead">{s.body[lang]}</p>
+          </div>
+          <div class="pts rv">
+            <p class="ph">{t('svc.includes')}</p>
+            <ul>{s.points[lang].map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .jump a { display: inline-flex; gap: 10px; align-items: center; padding: 10px 14px; background: var(--mist); font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 16px; color: var(--navy); transition: .25s; }
+  .jump a span { color: var(--red-text); }
+  .jump a:hover { background: var(--navy); color: #fff; }
+  .jump a:hover span { color: #FF6B72; }
+
+  .svc { padding-block: clamp(64px, 8vw, 110px); border-bottom: 1px solid var(--line); }
+  .svc:nth-child(even) { background: var(--mist); }
+  .grid { display: grid; grid-template-columns: 140px 1.3fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .num { font-family: var(--cond); font-weight: 800; font-size: clamp(72px, 9vw, 120px); line-height: .8; color: transparent; -webkit-text-stroke: 2px var(--navy); }
+  .svc:target .num { -webkit-text-stroke-color: var(--red); }
+  h2 { font-size: clamp(40px, 4.6vw, 64px); margin-bottom: 20px; }
+  .pts { background: #fff; border-left: 4px solid var(--red); padding: 26px 28px; box-shadow: 0 20px 40px -32px rgba(14,19,48,.4); }
+  .svc:nth-child(even) .pts { background: #fff; }
+  .ph { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 14px; color: var(--red-text); margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li { position: relative; padding-left: 26px; line-height: 1.45; }
+  li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; background: var(--navy); clip-path: polygon(0 0, 100% 0, 100% 60%, 60% 100%, 0 100%); }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .num { font-size: 72px; }
+    .pts { margin-top: 12px; }
+  }
+</style>

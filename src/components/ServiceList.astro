@@ -1,0 +1,41 @@
+---
+import type { Lang } from '../data/site';
+import { services } from '../data/site';
+import { path } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="list">
+  {services.map((s, i) => (
+    <a class="item rv" href={`${path(lang, 'services')}#${s.id}`} style={`transition-delay:${i * 50}ms`}>
+      <span class="no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <h3>{s.title[lang]}</h3>
+      <p>{s.short[lang]}</p>
+      <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .list { border-top: 3px solid var(--ink); }
+  .item { position: relative; display: grid; grid-template-columns: 120px 1fr 1.1fr 56px; gap: 24px; align-items: center; padding: 30px 20px; border-bottom: 1px solid var(--line); isolation: isolate; transition: color .35s; }
+  .item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); clip-path: polygon(0 0, 0 0, -6% 100%, 0 100%); transition: clip-path .5s var(--ease-io); }
+  .item:hover, .item:focus-visible { color: #fff; }
+  .item:hover::before, .item:focus-visible::before { clip-path: polygon(0 0, 100% 0, 100% 100%, -6% 100%); }
+  .no { font-family: var(--cond); font-weight: 800; font-size: 64px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--navy); transition: .35s; }
+  .item:hover .no { -webkit-text-stroke-color: var(--red); }
+  h3 { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: .01em; }
+  p { color: var(--muted); line-height: 1.5; transition: color .35s; }
+  .item:hover p { color: rgba(255,255,255,.78); }
+  .arr { width: 52px; height: 52px; display: grid; place-items: center; border: 2px solid currentColor; transition: .35s var(--ease); }
+  .arr svg { width: 20px; height: 20px; }
+  .item:hover .arr { background: var(--red); border-color: var(--red); transform: rotate(-45deg); }
+  @media (max-width: 860px) {
+    .item { grid-template-columns: 56px 1fr 40px; gap: 8px 16px; padding: 24px 6px; }
+    .no { font-size: 40px; grid-row: 1 / 3; align-self: start; }
+    h3 { font-size: 24px; }
+    p { grid-column: 2; grid-row: 2; font-size: 16px; }
+    .arr { width: 40px; height: 40px; grid-column: 3; grid-row: 1 / 3; }
+  }
+</style>

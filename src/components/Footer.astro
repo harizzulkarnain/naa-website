@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../data/site';
+import { firm, offices, contact } from '../data/site';
+import { useT, path } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="foot on-dark">
+  <div class="wrap grid">
+    <div class="id">
+      <svg class="logo" role="img" aria-label={firm.name}><use href="#na-logo" /></svg>
+      <p class="type">{t('firm.type')}</p>
+      <p class="reg">{firm.name} ({firm.regNo}){firm.firmRegNo && <> · {firm.firmRegNo}</>}</p>
+    </div>
+    <nav aria-label={t('footer.nav')}>
+      <h2 class="h">{t('footer.nav')}</h2>
+      <a href={path(lang)}>{t('nav.home')}</a>
+      <a href={path(lang, 'services')}>{t('nav.services')}</a>
+      <a href={path(lang, 'about')}>{t('nav.about')}</a>
+      <a href={path(lang, 'contact')}>{t('nav.contact')}</a>
+      <a href={path(lang, 'privacy')}>{t('privacy.title')}</a>
+    </nav>
+    <div class="offices">
+      <h2 class="h">{t('footer.offices')}</h2>
+      {offices.map((o) => (
+        <address>
+          <strong>{o.name[lang]}</strong>
+          {o.lines.map((l) => <span>{l}</span>)}
+          {o.phone && <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a>}
+        </address>
+      ))}
+      {contact.email && <a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a>}
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>{t('footer.disclaimer')}</p>
+    <p>© {year} {firm.name}. {t('footer.rights')}</p>
+  </div>
+</footer>
+
+<style>
+  .foot { background: var(--ink-navy); padding: clamp(64px, 8vw, 96px) 0 32px; position: relative; overflow: hidden; }
+  .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: linear-gradient(90deg, var(--red) 0 34%, var(--navy) 34%); }
+  .grid { display: grid; grid-template-columns: 1.3fr .8fr 1.4fr; gap: 48px; }
+  .logo { width: 170px; height: auto; aspect-ratio: 324/242; --logo-n: #fff; --logo-k: var(--ink-navy); --logo-w: #fff; }
+  .type { margin-top: 20px; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+  .reg { margin-top: 4px; color: rgba(255,255,255,.6); font-size: 15px; }
+  .h { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; color: #FF6B72; margin-bottom: 18px; }
+  nav { display: grid; gap: 10px; align-content: start; }
+  nav a { color: rgba(255,255,255,.85); width: fit-content; }
+  nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .offices { display: grid; gap: 22px; align-content: start; }
+  address { font-style: normal; display: grid; color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.55; }
+  address strong { color: #fff; font-weight: 600; margin-bottom: 4px; }
+  .base { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: grid; gap: 8px; font-size: 13.5px; color: rgba(255,255,255,.55); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } .id { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

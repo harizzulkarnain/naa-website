@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { firm, memberships, principal, type Lang } from '../../data/site';
+import { useT, langs } from '../../i18n/ui';
+
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+<Base lang={lang} page="about" title={t('about.title')} description={t('about.desc')}>
+  <section class="page-hero">
+    <svg class="mark-bg" aria-hidden="true"><use href="#na-mark" /></svg>
+    <div class="wrap">
+      <p class="kick">{t('about.kick')}</p>
+      <h1 class="h-display">{t('about.h1')}</h1>
+      <p class="lead">{t('about.lead')}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap story">
+      <div class="year rv" aria-hidden="true">
+        <span class="lbl">{t('firm.since')}</span>
+        <span class="big">{firm.founded}</span>
+        <span class="lbl">Kota Bharu, Kelantan</span>
+      </div>
+      <div class="rv">
+        <h2 class="h-display h2">{t('about.storyH')}</h2>
+        <p class="lead">{t('about.story1')}</p>
+        <p class="lead">{t('about.story2')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark">
+    <div class="wrap person">
+      <figure class="photo rv">
+        <svg aria-hidden="true"><use href="#na-mark" /></svg>
+        <figcaption>{t('about.photoTbc')}</figcaption>
+      </figure>
+      <div class="rv">
+        <p class="kick">{t('about.principalKick')}</p>
+        <h2 class="h-display pname">{principal.name}<span class="hon">, {principal.honour}</span></h2>
+        <p class="role">{principal.role[lang]}</p>
+        <p class="lead">{t('about.principalP')}</p>
+        <ul class="creds">{principal.credentials[lang].map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head rv"><div><p class="kick">{t('about.kick')}</p><h2 class="h-display h2">{t('about.membersH')}</h2></div></div>
+      <ul class="mem">
+        {memberships.map((m, i) => (
+          <li class="rv" style={`transition-delay:${i * 50}ms`}><strong>{m.abbr}</strong><span>{m.name}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .story .lead + .lead { margin-top: 18px; }
+  .story h2 { margin-bottom: 28px; }
+  .year { position: relative; background: var(--navy); color: #fff; padding: 40px 36px; display: grid; gap: 4px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%); }
+  .year::after { content: ""; position: absolute; right: 0; top: 0; width: 72px; height: 72px; background: var(--red); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+  .big { font-family: var(--cond); font-weight: 800; font-size: clamp(96px, 12vw, 168px); line-height: .85; }
+  .lbl { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; opacity: .8; }
+
+  .person { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .photo { margin: 0; aspect-ratio: 4/5; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); display: grid; place-items: center; align-content: center; gap: 18px; position: relative; }
+  .photo svg { width: 55%; aspect-ratio: 303/192; height: auto; --logo-n: rgba(255,255,255,.18); --logo-a: rgba(236,29,39,.7); --logo-k: transparent; }
+  .photo figcaption { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; opacity: .55; }
+  .pname { font-size: clamp(40px, 4.6vw, 68px); margin: 16px 0 8px; }
+  .hon { color: #FF6B72; }
+  .role { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 16px; opacity: .8; margin-bottom: 22px; }
+  .creds { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .creds li { background: rgba(255,255,255,.07); padding: 12px 16px; font-size: 15.5px; border-left: 3px solid var(--red); }
+
+  .mem { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mem li { border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 26px 24px; display: grid; gap: 6px; transition: border-color .3s, transform .3s var(--ease); }
+  .mem li:hover { border-top-color: var(--red); transform: translateY(-4px); }
+  .mem strong { font-family: var(--cond); font-weight: 800; font-size: 36px; color: var(--navy); line-height: 1; }
+  .mem span { color: var(--muted); line-height: 1.4; }
+
+  @media (max-width: 900px) {
+    .story, .person { grid-template-columns: 1fr; }
+    .photo { max-width: 420px; }
+    .mem { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .creds, .mem { grid-template-columns: 1fr; } }
+</style>

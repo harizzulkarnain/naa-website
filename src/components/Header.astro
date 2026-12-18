@@ -1,0 +1,111 @@
+---
+import type { Lang } from '../data/site';
+import { firm } from '../data/site';
+import { useT, path, langs, langLabel } from '../i18n/ui';
+
+interface Props { lang: Lang; page: string }
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const items = [
+  { page: '', label: t('nav.home') },
+  { page: 'services', label: t('nav.services') },
+  { page: 'about', label: t('nav.about') },
+  { page: 'contact', label: t('nav.contact') },
+];
+---
+<header class="nav" id="top">
+  <div class="wrap bar">
+    <a class="brand" href={path(lang)} aria-label={`${firm.name}: ${t('nav.home')}`}>
+      <svg class="mark" aria-hidden="true"><use href="#na-mark" /></svg>
+      <span class="name">Nik Akman<br />&amp; Associates</span>
+    </a>
+
+    <nav class="links" aria-label="Main">
+      {items.slice(1).map((i) => (
+        <a href={path(lang, i.page)} aria-current={page === i.page ? 'page' : undefined}>{i.label}</a>
+      ))}
+    </nav>
+
+    <div class="lang" role="group" aria-label="Language / Bahasa">
+      {langs.map((l) => (
+        <a href={path(l, page)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{langLabel[l]}</a>
+      ))}
+    </div>
+
+    <a class="btn btn-red cta" href={path(lang, 'contact')}>{t('cta.bookShort')}</a>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">
+      <span class="sr-only">{t('nav.menu')}</span><i></i><i></i>
+    </button>
+  </div>
+
+  <div class="mnav" id="mnav" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      {items.map((i, n) => (
+        <a href={path(lang, i.page)} aria-current={page === i.page ? 'page' : undefined} style={`--i:${n}`}>
+          <span class="n">0{n + 1}</span>{i.label}
+        </a>
+      ))}
+      <a class="btn btn-red" href={path(lang, 'contact')}>{t('cta.book')}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('mnav');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      document.documentElement.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && set(false));
+  }
+  const nav = document.querySelector('.nav');
+  const onScroll = () => nav?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+</script>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 3px solid var(--navy); transition: box-shadow .3s; }
+  .nav.scrolled { box-shadow: 0 10px 30px -18px rgba(14,19,48,.35); }
+  .bar { display: flex; align-items: center; gap: 28px; height: var(--nav-h); }
+  .brand { display: flex; align-items: center; gap: 12px; flex: none; }
+  .mark { height: 40px; width: auto; aspect-ratio: 303/192; }
+  .name { font-family: var(--cond); font-weight: 800; font-size: 21px; line-height: .95; text-transform: uppercase; color: var(--navy); }
+  .links { display: flex; gap: 30px; margin-left: auto; font-family: var(--cond); font-weight: 600; font-size: 17px; text-transform: uppercase; letter-spacing: .05em; }
+  .links a { position: relative; padding-block: 6px; }
+  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  .links a:hover::after, .links a[aria-current="page"]::after { transform: scaleX(1); }
+  .lang { display: flex; background: var(--mist); flex: none; }
+  .lang a { padding: 8px 11px; font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: .06em; color: var(--muted); }
+  .lang a[aria-current="true"] { background: var(--navy); color: #fff; }
+  .lang a:not([aria-current]):hover { color: var(--navy); }
+  .cta { min-height: 44px; padding: 10px 18px; font-size: 15px; --cut: 10px; flex: none; }
+  .burger { display: none; width: 48px; height: 48px; border: 0; background: var(--navy); position: relative; flex: none; cursor: pointer; }
+  .burger i { position: absolute; left: 13px; right: 13px; height: 2.5px; background: #fff; transition: transform .3s var(--ease); }
+  .burger i:first-of-type { top: 18px; } .burger i:last-of-type { top: 27px; }
+  .burger[aria-expanded="true"] i:first-of-type { transform: translateY(4.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] i:last-of-type { transform: translateY(-4.5px) rotate(-45deg); }
+
+  .mnav { position: fixed; inset: calc(var(--nav-h) + 3px) 0 0 0; background: var(--navy); overflow-y: auto; }
+  .mnav nav { display: grid; padding-block: 28px 40px; }
+  .mnav a:not(.btn) { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); color: #fff; font-family: var(--cond); font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: 1; animation: mIn .5s var(--ease) both; animation-delay: calc(var(--i) * 60ms); }
+  .mnav a[aria-current="page"] { color: #FF6B72; }
+  .mnav .n { font-size: 14px; font-weight: 700; letter-spacing: .1em; opacity: .55; }
+  .mnav .btn { margin-top: 28px; }
+  @keyframes mIn { from { opacity: 0; transform: translateY(12px); } }
+  :global(html.menu-open) { overflow: hidden; }
+
+  @media (max-width: 960px) {
+    .links, .cta { display: none; }
+    .lang { margin-left: auto; }
+    .burger { display: block; }
+    .name { font-size: 18px; }
+    .mark { height: 34px; }
+  }
+  @media (max-width: 380px) { .name { display: none; } }
+</style>

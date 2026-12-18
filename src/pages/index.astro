@@ -1,0 +1,26 @@
+---
+// Root: send visitors to /ms/ if their browser prefers Malay, otherwise /en/.
+// No-JS fallback: meta refresh to /en/.
+import { firm } from '../data/site';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{firm.name}</title>
+  <link rel="canonical" href={new URL('/en/', Astro.site).href} />
+  <link rel="alternate" hreflang="en-MY" href={new URL('/en/', Astro.site).href} />
+  <link rel="alternate" hreflang="ms-MY" href={new URL('/ms/', Astro.site).href} />
+  <meta name="robots" content="noindex" />
+  <script is:inline>
+    (function () {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      location.replace(/^(ms|id)\b/i.test(l) ? '/ms/' : '/en/');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+  <style>body{margin:0;display:grid;place-items:center;min-height:100vh;font-family:system-ui,sans-serif;color:#2A367E}</style>
+</head>
+<body><p><a href="/en/">English</a> · <a href="/ms/">Bahasa Melayu</a></p></body>
+</html>

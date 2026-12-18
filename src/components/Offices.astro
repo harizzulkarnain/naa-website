@@ -1,0 +1,36 @@
+---
+import type { Lang } from '../data/site';
+import { offices } from '../data/site';
+import { useT } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+<div class="offices">
+  {offices.map((o, i) => (
+    <article class="office rv" style={`transition-delay:${i * 80}ms`}>
+      <span class="state">{o.state[lang]}</span>
+      <h3>{o.name[lang]}</h3>
+      <address>{o.lines.map((l) => <span>{l}</span>)}</address>
+      {o.phone && <a class="tel" href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a>}
+      <a class="btn btn-line" href={mapUrl(o.mapQuery)} target="_blank" rel="noopener">
+        {t('cta.directions')}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+      </a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .offices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .office { position: relative; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: clamp(28px, 3vw, 40px); display: grid; gap: 14px; align-content: start; }
+  .office::after { content: ""; position: absolute; right: 0; top: 0; width: 64px; height: 64px; background: var(--red); clip-path: polygon(100% 0, 0 0, 100% 100%); opacity: .9; }
+  .state { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; color: var(--red-text); }
+  h3 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 3vw, 40px); line-height: .95; color: var(--navy); }
+  address { font-style: normal; display: grid; color: var(--muted); }
+  .tel { font-weight: 600; color: var(--navy); }
+  .btn { justify-self: start; margin-top: 8px; min-height: 46px; font-size: 16px; }
+  @media (max-width: 760px) { .offices { grid-template-columns: 1fr; } }
+</style>

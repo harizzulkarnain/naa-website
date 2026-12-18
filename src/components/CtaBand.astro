@@ -1,0 +1,29 @@
+---
+import type { Lang } from '../data/site';
+import { useT, path } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<section class="cta section-navy on-dark">
+  <svg class="giant" aria-hidden="true"><use href="#na-mark" /></svg>
+  <div class="wrap inner rv">
+    <h2 class="h-display">{t('home.ctaH')}</h2>
+    <div>
+      <p class="lead">{t('home.ctaP')}</p>
+      <div class="ctas">
+        <a class="btn btn-red" href={path(lang, 'contact')}>{t('cta.book')}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: clamp(88px, 10vw, 140px); clip-path: polygon(0 clamp(28px, 4vw, 64px), 100% 0, 100% 100%, 0 100%); }
+  .giant { position: absolute; right: -10%; bottom: -40%; width: min(80vw, 900px); aspect-ratio: 303/192; height: auto; pointer-events: none; --logo-n: rgba(255,255,255,.05); --logo-a: rgba(236,29,39,.85); --logo-k: var(--navy); }
+  .inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: end; }
+  h2 { font-size: clamp(48px, 6.4vw, 96px); }
+  .lead { margin-bottom: 28px; }
+  @media (max-width: 860px) { .inner { grid-template-columns: 1fr; gap: 28px; } .giant { width: 140vw; right: -50vw; bottom: -20%; opacity: .6; } }
+</style>

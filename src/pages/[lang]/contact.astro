@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Offices from '../../components/Offices.astro';
+import { contact, offices, services, type Lang } from '../../data/site';
+import { useT, path, langs } from '../../i18n/ui';
+
+export function getStaticPaths() { return langs.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const live = Boolean(contact.formEndpoint);
+const direct = Boolean(contact.phone || contact.email);
+---
+<Base lang={lang} page="contact" title={t('contact.title')} description={t('contact.desc')}>
+  <section class="page-hero">
+    <svg class="mark-bg" aria-hidden="true"><use href="#na-mark" /></svg>
+    <div class="wrap">
+      <p class="kick">{t('contact.kick')}</p>
+      <h1 class="h-display">{t('contact.h1')}</h1>
+      <p class="lead">{t('contact.lead')}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class:list={["wrap layout", { solo: !direct }]}>
+      <form class="form rv" method="post" action={contact.formEndpoint ?? undefined} aria-describedby={live ? undefined : 'form-pending'}>
+        {!live && <p class="pending" id="form-pending" role="note">{t('form.pending')}</p>}
+        <fieldset disabled={!live}>
+          <div class="row">
+            <div class="field"><label for="f-name">{t('form.name')}</label><input id="f-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="f-phone">{t('form.phone')}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></div>
+          </div>
+          <div class="field"><label for="f-email">{t('form.email')}</label><input id="f-email" name="email" type="email" autocomplete="email" /></div>
+          <div class="row">
+            <div class="field"><label for="f-svc">{t('form.service')}</label>
+              <select id="f-svc" name="service">
+                <option value="">{t('form.serviceAny')}</option>
+                {services.map((s) => <option value={s.id}>{s.title[lang]}</option>)}
+              </select>
+            </div>
+            <div class="field"><label for="f-office">{t('form.office')}</label>
+              <select id="f-office" name="office">{offices.map((o) => <option value={o.id}>{o.name[lang]}</option>)}</select>
+            </div>
+          </div>
+          <div class="field"><label for="f-msg">{t('form.message')}</label><textarea id="f-msg" name="message" required></textarea></div>
+          <label class="consent"><input type="checkbox" name="consent" required /> <span>{t('form.consent')} <a href={path(lang, 'privacy')}>{t('form.consentLink')}</a>.</span></label>
+          <button class="btn btn-red" type="submit">{t('form.send')}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        </fieldset>
+      </form>
+
+      {direct && <aside class="side rv">
+        <h2 class="h-display">{t('contact.officesH')}</h2>
+        {contact.phone && <a class="big" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>}
+        {contact.email && <a class="big" href={`mailto:${contact.email}`}>{contact.email}</a>}
+      </aside>}
+    </div>
+    <div class="wrap offices"><Offices lang={lang} /></div>
+  </section>
+</Base>
+
+<style>
+  .layout.solo { grid-template-columns: minmax(0, 860px); }
+  .layout { display: grid; grid-template-columns: 1.4fr .6fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .form { background: var(--mist); padding: clamp(24px, 4vw, 48px); border-top: 4px solid var(--navy); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 20px; }
+  fieldset[disabled] { opacity: .55; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pending { margin-bottom: 24px; padding: 14px 18px; background: #fff; border-left: 4px solid var(--red); font-size: 15.5px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--navy); flex: none; }
+  .consent a { color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; }
+  .btn { justify-self: start; }
+  .side h2 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 20px; }
+  .big { display: block; font-family: var(--cond); font-weight: 700; font-size: 28px; color: var(--navy); margin-bottom: 8px; }
+  .offices { margin-top: 48px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { display: none; } .offices { margin-top: 32px; } }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+</style>

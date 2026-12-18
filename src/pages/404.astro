@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT, path } from '../i18n/ui';
+const t = useT('en');
+const m = useT('ms');
+---
+<Base lang="en" page="" title={t('nf.title')} description={t('nf.p')} noindex>
+  <section class="page-hero nf">
+    <svg class="mark-bg" aria-hidden="true"><use href="#na-mark" /></svg>
+    <div class="wrap">
+      <p class="kick">404</p>
+      <h1 class="h-display">{t('nf.title')}</h1>
+      <p class="lead">{t('nf.p')}<br /><span lang="ms">{m('nf.p')}</span></p>
+      <div class="ctas"><a class="btn btn-red" href={path('en')}>{t('nf.home')}</a><a class="btn btn-ink" href={path('ms')}>{m('nf.home')}</a></div>
+    </div>
+  </section>
+</Base>
+<style>.nf { min-height: 70vh; display: grid; align-items: center; } .lead { margin-bottom: 32px; }</style>

@@ -1,6 +1,6 @@
-# Nik Akman & Associates — Website Plan (v0.3)
+# Nik Akman & Associates — Website Plan (v0.4)
 
-_Last updated: 2026-12-18 · Status: Discovery (Phase 0): source documents received, facts to confirm_
+_Last updated: 2026-12-18 · Status: Phase 1: design concepts_
 
 ## 1. Brief
 
@@ -12,7 +12,7 @@ _Last updated: 2026-12-18 · Status: Discovery (Phase 0): source documents recei
 | Language | English + Bahasa Melayu, switchable on every page |
 | Brand | NA monogram logo (navy + red), vector extracted from signage artwork |
 | Content available | Company profile 2023, signage artwork (Denai Alam), business cards (FTSC / NAMS), logo sheet |
-| Domain | `naassociates.com.my` is printed on signage. **Confirm whether it is registered** |
+| Domain | Not yet registered; to buy. Recommend `naassociates.com.my` (already printed on signage) |
 | Repository | To be made private |
 
 ## 2. Workflow
@@ -94,11 +94,11 @@ honours reduced-motion settings; accessible contrast.
 - [ ] Make repository private
 - [x] Company profile + business cards + signage received (held locally until repo is private)
 - [x] Logo vector extracted from signage artwork (original AI file still preferred)
-- [ ] Confirm items in section 11
+- [x] Section 11 confirmed (contact details and N028 pending)
 - [ ] Who updates the site after launch (via Claude, or staff edit panel)?
 - [ ] Reference websites liked/disliked
 - [ ] Enquiry email + WhatsApp number
-- [ ] Confirm status of `naassociates.com.my`; register if not held
+- [ ] Buy domain (recommend `naassociates.com.my`)
 - [ ] Create Cloudflare/Netlify account and connect GitHub
 - [ ] BM proofreader identified
 - [ ] Principal/team/office photos
@@ -118,21 +118,21 @@ Do not put red text directly on the logo navy (2.5 : 1, unreadable).
 Logo has a white keyline around the "A"; a clean single-colour/reversed version will be prepared for dark backgrounds.
 Typefaces on existing artwork: Helvetica Neue Condensed (wordmark), Myriad Pro. Web fonts to be proposed.
 
-## 11. Source facts: confirm before use
+## 11. Confirmed facts (client, 2026-12-18)
 
-Only confirmed facts will be published.
+| # | Item | Decision |
+|---|---|---|
+| 1 | Website scope | **Nik Akman & Associates (0304805-V) only.** Sister firms not featured |
+| 2 | Offices | Kota Bharu (main) + **Selangor: Denai Alam, Shah Alam**. Oasis Centum PJ not used |
+| 3 | Phone / WhatsApp / email | _Pending: client to decide_ |
+| 4 | Audit scope | **Cooperative audit** (not statutory company audit) |
+| 5 | Principal's title | **Chartered Accountant** |
+| 6 | Reg. no. N028 | _Pending: client to confirm issuing body_ |
+| 7 | ICMA | **Institute of Cooperative & Management Accountants** |
+| 8 | Memberships | All current: CTIM, ACA, MIA, ICMA, M.A.T.A, AMCAF (logo-use permission still advisable) |
+| 9 | Domain | To buy |
+| 10 | Tax agent licence no. | **Not shown** for now |
 
-| # | Item | What the documents say | Confirm |
-|---|---|---|---|
-| 1 | Website scope | Materials cover 3 entities: Nik Akman & Associates (0304805-V), Focus Tax & Secretarial Consultancy (0201529-D), Nik Akman Accounting & Management Services (KT0120664-M); profile also mentions N&T Associates | NAA only, or NAA as the group site with sister firms? |
-| 2 | Selangor branch | Profile + signage: Denai Alam, Shah Alam. Business cards: Oasis Centum, Ara Damansara, PJ | Which is current (or both)? |
-| 3 | Phone / email | Different numbers and Gmail/Yahoo addresses across profile, cards, signage | One enquiry phone, one WhatsApp, one email for the site |
-| 4 | Audit scope | Profile: "Audit and Assurance", Chartered Cooperative Auditor. Cards: no audit. Signage: "Accounting & Auditing" | Cooperative audit only, or also statutory company audit (approved company auditor licence)? |
-| 5 | Professional titles | Profile: "Certified Accountant (Malaysia)". Cards: "Chartered Accountant (Malaysia)" | Exact title and body for the principal. Use of "Chartered Accountant" in Malaysia is regulated: **verify** |
-| 6 | Reg. no. N028 | Logo sheet: Association of Malay Chartered Accountant Firms (AMCAF). Signage: "Chartered Accountant Firm, Registration No: N028" | Which body issued N028? |
-| 7 | ICMA | Profile uses both "Institute of Cooperative & Management **Auditors**" and "...**Accountants**" | Correct name |
-| 8 | Member logos | CTIM, ACA, MIA, ICMA, M.A.T.A, AMCAF on various materials | Which memberships are current; permission to display logos |
-| 9 | Years of experience | Founded 2000; principal "almost 25 years" (2023) | Use "Since 2000"? |
-| 10 | Tax agent licence | Principal described as Licensed Tax Agent | Licence no. to display? |
+Services for the site: Cooperative Audit · Tax Advisory, Compliance & Consultancy · Accounting · Company Secretarial · Company & Business Formation · Corporate Business Advisory.
 
 Typos spotted on existing print (not carried to website): "Practicioner" (FTSC cards), "www.namscom.my" (one NAMS card), "The Principle" → Principal (profile).
